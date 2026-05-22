@@ -1,0 +1,43 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Estudiante {
+  - matricula: str
+  - nombre: str
+  + get matricula
+  + get nombre
+}
+
+class Asignatura {
+  - codigo: str
+  - nombre: str
+  + get codigo
+  + get nombre
+}
+
+class Nota {
+  - estudiante: Estudiante
+  - asignatura: Asignatura
+  - calificacion: float
+  + get estudiante
+  + get asignatura
+  + get calificacion
+}
+
+class RegistroNotas {
+  - estudiantes: Dict[str, Estudiante]
+  - asignaturas: Dict[str, Asignatura]
+  - notas: List[Nota]
+  + agregar_estudiante(matricula, nombre)
+  + agregar_asignatura(codigo, nombre)
+  + registrar_nota(matricula, codigo_asignatura, calificacion)
+  + obtener_notas_estudiante(matricula)
+  + promedio_estudiante(matricula)
+}
+
+RegistroNotas "1" o-- "*" Nota
+Nota "*" --> "1" Estudiante
+Nota "*" --> "1" Asignatura
+
+@enduml
+
